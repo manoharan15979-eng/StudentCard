@@ -28,12 +28,14 @@ function IDCard({ students = [] }) {
 
       const image = canvas.toDataURL("image/png");
 
-      const pdf = new jsPDF("portrait", "mm", "a4");
+      const pdf = new jsPDF("landscape", "mm", "a4");
 
-      const width = 85;
+      const width = 180;
       const height = (canvas.height * width) / canvas.width;
+      const x = (pdf.internal.pageSize.getWidth() - width) / 2;
+      const y = (pdf.internal.pageSize.getHeight() - height) / 2;
 
-      pdf.addImage(image, "PNG", 62, 40, width, height);
+      pdf.addImage(image, "PNG", x, y, width, height);
       pdf.save(`${student.name}-ID-Card.pdf`);
     } catch (error) {
       console.error("ID card download failed:", error);
@@ -66,8 +68,14 @@ function IDCard({ students = [] }) {
 
       <div className="id-card" ref={cardRef}>
         <div className="id-card-header">
-          <h2>STUDENT ID CARD</h2>
-          <p>STUDENT MANAGEMENT SYSTEM</p>
+          <div className="id-card-brand">
+            <span className="id-card-mark">SP</span>
+            <div>
+              <h2>STUDENT PORTAL COLLEGE</h2>
+              <p>STUDENT IDENTIFICATION CARD</p>
+            </div>
+          </div>
+          <span className="id-card-year">{student.year}</span>
         </div>
 
         <div className="id-card-body">
@@ -77,18 +85,23 @@ function IDCard({ students = [] }) {
             className="id-card-photo"
           />
 
-          <h2>{student.name}</h2>
-
-          <p className="id-card-register">
-            {student.registerNo}
-          </p>
-
-          <div className="id-card-details">
-            <p><strong>Course:</strong> {student.course}</p>
-            <p><strong>Department:</strong> {student.department}</p>
-            <p><strong>Year:</strong> {student.year}</p>
-            <p><strong>Email:</strong> {student.email}</p>
-            <p><strong>Phone:</strong> {student.phone}</p>
+          <div className="id-card-information">
+            <div className="id-card-field id-card-name">
+              <span>Student Name</span>
+              <h2>{student.name}</h2>
+            </div>
+            <div className="id-card-field">
+              <span>Register Number</span>
+              <p>{student.registerNo}</p>
+            </div>
+            <div className="id-card-field">
+              <span>Department</span>
+              <p>{student.department}</p>
+            </div>
+            <div className="id-card-field">
+              <span>Course</span>
+              <p>{student.course}</p>
+            </div>
           </div>
 
           <div className="id-card-qr">
@@ -104,11 +117,15 @@ function IDCard({ students = [] }) {
               fgColor="#111C44"
               bgColor="#FFFFFF"
             />
+            <span>Scan to identify</span>
           </div>
         </div>
 
         <div className="id-card-footer">
-          <p>Authorized Student Identity Card</p>
+          <p>Official Student Identification</p>
+          <span className={`id-card-status ${student.status === "Active" ? "status-active" : "status-inactive"}`}>
+            {student.status}
+          </span>
         </div>
       </div>
     </div>

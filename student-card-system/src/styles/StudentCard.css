@@ -1,109 +1,237 @@
-
 .student-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 20px;
+  display: flex;
+  min-width: 0;
+  min-height: 220px;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e3d6ff;
+  border-radius: 13px;
+  background: #fdfbff;
+  box-shadow: 0 8px 22px rgba(42, 27, 93, 0.1);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .student-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(42, 27, 93, 0.15);
 }
 
-.student-card-top {
+.student-card-header {
   display: flex;
+  min-height: 54px;
+  align-items: center;
   justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 18px;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #211d4d;
+  color: #ffffff;
+}
+
+.student-card-brand {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 7px;
+}
+
+.student-card-mark {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+  background: #7628df;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.student-card-brand h3 {
+  overflow: hidden;
+  margin: 0 0 3px;
+  color: #ffffff;
+  font-size: 8px;
+  letter-spacing: 0.25px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.student-card-brand p {
+  color: #e6d9ff;
+  font-size: 6px;
+  font-weight: 700;
+  letter-spacing: 0.55px;
+}
+
+.student-card-year {
+  flex: 0 0 auto;
+  padding: 4px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 20px;
+  color: #ffffff;
+  font-size: 7px;
+  white-space: nowrap;
+}
+
+.student-card-body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 58px minmax(0, 1fr) 66px;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 10px;
 }
 
 .student-photo {
-  width: 65px;
-  height: 65px;
-  border-radius: 50%;
+  width: 58px;
+  height: 74px;
+  border-radius: 8px;
+  background: #f0e5ff;
   object-fit: cover;
-  border: 3px solid #e2e8f0;
 }
 
-.student-status {
-  padding: 5px 11px;
+.student-card-info {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+.student-card-field span {
+  display: block;
+  overflow: hidden;
+  margin-bottom: 2px;
+  color: #7427df;
+  font-size: 6px;
+  font-weight: 800;
+  letter-spacing: 0.65px;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.student-card-field h2,
+.student-card-field p {
+  overflow: hidden;
+  margin: 0;
+  color: #191737;
+  font-size: 9px;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.student-card-field h2 {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.student-card-qr {
+  display: grid;
+  width: 66px;
+  justify-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 9px;
+  background: #f1e7ff;
+}
+
+.student-card-qr canvas {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border: 3px solid #ffffff;
+  border-radius: 4px;
+}
+
+.student-card-qr span {
+  color: #7024d5;
+  font-size: 5px;
+  font-weight: 800;
+  letter-spacing: 0.25px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.student-card-footer {
+  display: flex;
+  min-height: 32px;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  background: #7026dc;
+  color: #ffffff;
+}
+
+.student-card-official {
+  overflow: hidden;
+  flex: 1;
+  font-size: 6px;
+  font-weight: 800;
+  letter-spacing: 0.35px;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.student-card-status {
+  flex: 0 0 auto;
+  padding: 3px 6px;
   border-radius: 20px;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.status-active {
   background: #dcfce7;
   color: #15803d;
+  font-size: 6px;
+  font-weight: 700;
 }
 
-.status-inactive {
+.student-card-status.status-inactive {
   background: #fee2e2;
   color: #b91c1c;
 }
 
-.student-card-info {
-  margin-bottom: 18px;
-}
-
-.student-card-info h3 {
-  font-size: 18px;
-  color: #1e293b;
-  margin-bottom: 6px;
-}
-
-.student-register {
-  font-size: 13px;
-  color: #64748b;
-  margin-bottom: 12px;
-}
-
-.student-card-info p {
-  font-size: 14px;
-  color: #475569;
-  margin: 6px 0;
-}
-
 .student-card-actions {
   display: flex;
-  gap: 10px;
-  border-top: 1px solid #e2e8f0;
-  padding-top: 15px;
+  flex: 0 0 auto;
+  gap: 4px;
+  border: 0;
+  padding: 0;
 }
 
 .student-card-actions button {
-  flex: 1;
-  padding: 9px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 600;
-  transition: 0.2s ease;
-}
-
-.student-card-actions button:first-child {
-  background: #eff6ff;
-  color: #2563eb;
-}
-
-.student-card-actions button:last-child {
-  background: #f1f5f9;
-  color: #475569;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
 }
 
 .student-card-actions button:hover {
-  opacity: 0.8;
+  background: rgba(255, 255, 255, 0.25);
 }
 
-@media (max-width: 480px) {
-  .student-card {
-    padding: 15px;
+@media (max-width: 420px) {
+  .student-card-body {
+    grid-template-columns: 54px minmax(0, 1fr) 62px;
+    gap: 6px;
+    padding: 10px 8px;
   }
 
-  .student-card-info h3 {
-    font-size: 16px;
+  .student-photo {
+    width: 54px;
+    height: 68px;
+  }
+
+  .student-card-qr {
+    width: 62px;
+    padding: 4px;
+  }
+
+  .student-card-qr canvas {
+    width: 54px;
+    height: 54px;
   }
 }
